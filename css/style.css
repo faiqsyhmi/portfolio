@@ -377,7 +377,7 @@ nav ul li a.active i {
 
 /* Hero Section */
 .hero {
-  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  font-size: clamp(1.3rem, 2.3vw, 1.9rem);
   font-weight: 400;
   padding: 180px 0 100px;
   position: relative;
@@ -393,11 +393,11 @@ nav ul li a.active i {
 }
 
 .hero-content {
-  flex: 1;
+  flex: 1.4; /* wider than the photo, so the name fits on two lines */
 }
 
 .hero-content h1 {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
   margin-bottom: 15px;
   line-height: 1.2;
   color: var(--text-color);
@@ -1606,6 +1606,10 @@ body.dark::-webkit-scrollbar-thumb:hover {
     font-size: clamp(1.8rem, 4vw, 2.5rem) !important;
   }
 
+  .hero-content h1 {
+    font-size: clamp(1.8rem, 10vw, 3rem) !important;
+  }
+
   h2 {
     font-size: clamp(1.5rem, 3vw, 2rem) !important;
   }
@@ -1712,7 +1716,7 @@ body.dark::-webkit-scrollbar-thumb:hover {
   }
 
   .hero {
-    padding: 100px 0 50px;
+    padding: 70px 0 50px;
   }
 
   .project-card {
