@@ -519,6 +519,22 @@ body.dark .btn {
   border-bottom: 1px solid rgba(0, 209, 255, 0.1);
 }
 
+/* The project's own icon, centred on the card photo */
+.project-image {
+  position: relative;
+}
+
+.project-card .project-icon {
+  position: absolute;
+  inset: 0;
+  width: 88px;
+  height: 88px;
+  margin: auto;
+  border: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(2, 12, 27, 0.5));
+}
+
 .project-card h3 {
   padding: 20px 20px 10px;
   color: var(--primary-color);
@@ -1644,11 +1660,6 @@ body.dark::-webkit-scrollbar-thumb:hover {
     gap: 30px;
   }
 
-  .about-image {
-    order: -1;
-    text-align: center;
-  }
-
   /* Education & Experience Mobile */
   .education article,
   .experience article {
@@ -1749,6 +1760,8 @@ body.dark::-webkit-scrollbar-thumb:hover {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
+    gap: 4px 16px;
+    list-style: none;
   }
 
   .project-tech span {
@@ -1764,12 +1777,23 @@ body.dark::-webkit-scrollbar-thumb:hover {
     padding: 0 15px;
   }
 
+  /* Seven equal buttons, so the last one stays on the screen */
+  nav .container {
+    padding: 0;
+  }
+
+  nav ul li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   nav ul li a {
-    padding: 6px 8px;
+    padding: 6px 0;
+    min-width: 0;
   }
 
   nav ul li a span {
-    font-size: 0.65rem;
+    font-size: 0.58rem;
   }
 
   .hero {
