@@ -446,6 +446,15 @@ body.dark .btn {
   border-radius: 0 0 10px 10px;
 }
 
+/* Text size of these sections; phones get a smaller step below */
+.projects,
+.education,
+.experience,
+.about,
+.contact {
+  font-size: 1.125rem;
+}
+
 /* Projects Section */
 
 .projects {
@@ -497,7 +506,7 @@ body.dark .btn {
   box-shadow: 0 10px 30px rgba(2, 12, 27, 0.5);
   transition: all 0.3s ease;
   border: 1px solid rgba(0, 209, 255, 0.1);
-  margin: 25px 20px;
+  margin: 25px 0;
 }
 
 .project-card:hover {
@@ -508,7 +517,7 @@ body.dark .btn {
 
 .project-card img {
   width: 100%;
-  height: 200px;
+  height: 220px;
   object-fit: cover;
   border-bottom: 1px solid rgba(0, 209, 255, 0.1);
 }
@@ -521,8 +530,8 @@ body.dark .btn {
 .project-card .project-icon {
   position: absolute;
   inset: 0;
-  width: 88px;
-  height: 88px;
+  width: 100px;
+  height: 100px;
   margin: auto;
   border: 0;
   object-fit: contain;
@@ -535,12 +544,13 @@ i.project-icon {
   border-radius: 20px;
   background: #021628;
   color: #82aaff;
-  font-size: 2.6rem;
+  font-size: 2.95rem;
 }
 
 .project-card h3 {
   padding: 20px 20px 0;
   color: var(--primary-color);
+  font-size: 1.35rem;
 }
 
 .project-card p {
@@ -551,7 +561,7 @@ i.project-icon {
 .project-card .project-type {
   padding-bottom: 12px;
   color: var(--text-color);
-  font-size: 0.95rem;
+  font-size: 0.95em;
   font-weight: 500;
 }
 
@@ -564,7 +574,7 @@ i.project-icon {
 
 .project-note {
   color: var(--gray-color);
-  font-size: 0.95rem;
+  font-size: 0.95em;
 }
 
 .btn-outline {
@@ -662,7 +672,7 @@ i.project-icon {
 }
 
 .about-content {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
 }
@@ -701,16 +711,22 @@ i.project-icon {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 100px;
+  gap: clamp(30px, 6vw, 80px);
 }
 
 .contact-text {
-  max-width: 400px;
+  flex: 1;
+  max-width: 460px;
 }
 
 .contact-text h3 {
-  font-size: 1.8rem;
+  font-size: 2rem;
   margin-bottom: 20px;
+}
+
+.about .btn,
+.contact .btn {
+  font-size: 1.125rem;
 }
 
 .contact-info {
@@ -721,17 +737,18 @@ i.project-icon {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.1rem;
+  font-size: 1.1em;
   margin-bottom: 10px;
 }
 
 .contact-info .info-item i {
-  font-size: 1.5rem;
+  font-size: 1.65rem;
   color: var(--primary-color);
 }
 
 .contact-form {
-  max-width: 400px;
+  flex: 1;
+  max-width: 440px;
 }
 
 .form-group {
@@ -750,7 +767,7 @@ i.project-icon {
   padding: 15px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  font-size: 1rem;
+  font-size: 1.125rem;
   background: #fff;
   color: #333;
   transition: all 0.3s ease;
@@ -1183,7 +1200,7 @@ textarea {
 
 .education .container,
 .experience .container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -1228,7 +1245,7 @@ textarea {
 
 .education article h3,
 .experience article h3 {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   color: var(--primary-color);
   margin-bottom: 8px;
   font-weight: 700;
@@ -1240,7 +1257,7 @@ textarea {
   margin-left: 18px;
   margin-bottom: 0;
   color: var(--gray-color);
-  font-size: 1rem;
+  font-size: inherit;
   line-height: 1.7;
 }
 
@@ -1251,7 +1268,7 @@ textarea {
 
 .experience article strong {
   display: block;
-  font-size: 1.08rem;
+  font-size: 1.08em;
   color: var(--dark-color);
   margin-bottom: 8px;
   font-weight: 600;
@@ -1349,7 +1366,7 @@ body.dark::-webkit-scrollbar-thumb:hover {
   border-radius: 16px;
   background: rgba(0, 209, 255, 0.12);
   color: var(--primary-color);
-  font-size: 0.85rem;
+  font-size: 0.85em;
   font-weight: 500;
 }
 
@@ -1552,6 +1569,14 @@ body.dark::-webkit-scrollbar-thumb:hover {
     width: 100%;
   }
 
+  .projects,
+  .education,
+  .experience,
+  .about,
+  .contact {
+    font-size: 1.0625rem;
+  }
+
   /* Projects Section Mobile */
   .project-grid {
     grid-template-columns: 1fr;
@@ -1584,6 +1609,7 @@ body.dark::-webkit-scrollbar-thumb:hover {
   }
 
   .contact-form {
+    width: 100%;
     max-width: 100%;
   }
 
