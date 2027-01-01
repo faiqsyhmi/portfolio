@@ -467,36 +467,6 @@ window.addEventListener("scroll", () => {
   }
 });
 
-// 2. Mouse Cursor Trail Effect
-const createCursorTrail = () => {
-  const trail = [];
-  const trailLength = 20;
-
-  document.addEventListener("mousemove", (e) => {
-    trail.push({ x: e.clientX, y: e.clientY });
-
-    if (trail.length > trailLength) {
-      trail.shift();
-    }
-
-    // Remove existing trail
-    document.querySelectorAll(".cursor-trail").forEach((dot) => dot.remove());
-
-    // Create new trail
-    trail.forEach((point, index) => {
-      const dot = document.createElement("div");
-      dot.className = "cursor-trail";
-      dot.style.left = point.x + "px";
-      dot.style.top = point.y + "px";
-      dot.style.opacity = index / trailLength;
-      dot.style.transform = `scale(${index / trailLength})`;
-      document.body.appendChild(dot);
-
-      setTimeout(() => dot.remove(), 500);
-    });
-  });
-};
-
 // 3. Glitch Animation for Hero Text
 
 const glitchText = (element, text) => {
@@ -605,7 +575,6 @@ const animateSkillBars = () => {
 
 // Initialize extraordinary features
 document.addEventListener("DOMContentLoaded", () => {
-  createCursorTrail();
   createParticles();
   observeTextReveal();
   animateSkillBars();
@@ -619,56 +588,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, 1000);
 });
-
-// Custom Cursor Implementation
-const createCustomCursor = () => {
-  // Create cursor element
-  const cursor = document.createElement("div");
-  cursor.className = "custom-cursor";
-  document.body.appendChild(cursor);
-
-  // Cursor movement
-  document.addEventListener("mousemove", (e) => {
-    cursor.style.left = e.clientX + "px";
-    cursor.style.top = e.clientY + "px";
-  });
-
-  // Cursor hover effects
-  const hoverElements = document.querySelectorAll(
-    "a, button, .clickable, .project-card, .skill-item"
-  );
-
-  hoverElements.forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      cursor.classList.add("hover");
-    });
-
-    el.addEventListener("mouseleave", () => {
-      cursor.classList.remove("hover");
-    });
-  });
-
-  // Click effect
-  document.addEventListener("mousedown", () => {
-    cursor.classList.add("click");
-  });
-
-  document.addEventListener("mouseup", () => {
-    cursor.classList.remove("click");
-  });
-
-  // Special effects for different sections
-  const heroSection = document.querySelector(".hero");
-  if (heroSection) {
-    heroSection.addEventListener("mouseenter", () => {
-      cursor.classList.add("gradient");
-    });
-
-    heroSection.addEventListener("mouseleave", () => {
-      cursor.classList.remove("gradient");
-    });
-  }
-};
 
 // Magnetic Effect for Interactive Elements
 const createMagneticEffect = () => {
@@ -696,35 +615,7 @@ const createMagneticEffect = () => {
   });
 };
 
-// Initialize cursor effects
-document.addEventListener("DOMContentLoaded", () => {
-  // Choose one of these cursor implementations:
-
-  // Option 1: Custom cursor with trail
-  createCustomCursor();
-  //   createEnhancedCursorTrail();
-
-  // Option 2: Just enhanced trail (comment out custom cursor if using this)
-  // createEnhancedCursorTrail();
-
-  // Always include magnetic effect
-  createMagneticEffect();
-});
-
-// Hide cursor when leaving window
-document.addEventListener("mouseleave", () => {
-  const cursor = document.querySelector(".custom-cursor");
-  if (cursor) {
-    cursor.style.opacity = "0";
-  }
-});
-
-document.addEventListener("mouseenter", () => {
-  const cursor = document.querySelector(".custom-cursor");
-  if (cursor) {
-    cursor.style.opacity = "1";
-  }
-});
+document.addEventListener("DOMContentLoaded", createMagneticEffect);
 
 document.addEventListener("DOMContentLoaded", function () {
   const overlay = document.getElementById("welcome-overlay");
@@ -782,9 +673,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (isMobile()) {
     // Disable particle effects on mobile
     const createParticles = () => {}; // Override function to do nothing
-
-    // Disable custom cursor on mobile
-    const createCustomCursor = () => {}; // Override function to do nothing
 
     // Simplify magnetic effects on mobile
     const createMagneticEffect = () => {}; // Override function to do nothing
